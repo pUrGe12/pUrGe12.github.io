@@ -1,5 +1,5 @@
 +++
-title = "Growth classe analysis of small Turing Machines"
+title = "Growth class analysis of small Turing Machines"
 date = 2026-11-28
 draft = false
 
@@ -175,7 +175,9 @@ Time factor per new cell is a constant that doesn't come because of Basin. I als
 
 Right now, let's talk about the the `rate`. And remember that this is no less important than the exponent! We analyzed the exponent to get the **growth class distribution** so clearly we must analyze the `rate` too!
 
-### Parity of steps vs shift
+The hypothesis (which emperically is true atleast) seems to be that all rates are **rational numbers**. Like clean rational numbers or "exact" values so to speak. I can't even define the conjecture, but all's well, I am not a math guy, I am a physics guy.
+
+### Linear machines: Parity of steps vs shift
 
 This relates to an **interesting observation** for linear machines of the `BB(5)` family.
 
@@ -201,9 +203,49 @@ And indeed, in the `BB(5)` sample of the 20k machines we used, `11,465` linear m
 
 Also, the four commonest speeds, $\frac{1}{3}$ (2,758), $\frac{1}{1}$ (2,665), $\frac{1}{5}$ (2,064) and $\frac{1}{7}$ (1,266), all have $a + b$ even. The speeds, $\frac{1}{2}$ (856) and $\frac{1}{4}$ (965) are rarer, even though they "look" simpler.
 
-{{ figure(src="assets/figure_2_speeds.png", alt="Common speeds of BB(5) machines", caption="The 16 commonest speeds among linear BB(5) machines, coloured by whether the speed’s
-shortest possible period is b or 2b.") }}
+{{ figure(src="assets/figure_2_speeds.png", alt="Common speeds of BB(5) machines", caption="The 16 commonest speeds among linear BB(5) machines, coloured by whether the speed’s shortest possible period is b or 2b.") }}
+
+### Bouncers and rational $c^2$
+
+A `bouncer` sweeps back and forth across a region of the tape. See the space-time diagram for it in figure 1. The span for a bouncer gets a **little** wider with every sweep.
+
+Now as with linear machines, something interesting goes on with bouncers. But first, into math land:
+
+1. Say the **span** gains $a$ cells per round trip (left-to-right-to-left). After $n$ round trips it is **about** $a\cdot n$ cells wide. So $\text{span} \approx a\cdot n$.
+2. Say the head crosses the **span** at $h$ cells per step ($h \lte 1$, since the head moves at most one cell per step). Round trip number $k$ crosses about $a\cdot k$ cells **twice**, so it takes about $\frac{2ak}{h}$ steps.
+3. The total time after $n$ round trips is $t \approx \sum \frac{2ak}{h} \approx \frac{a\cdot n^2}{h}$. So $n \approx \sqrt{\frac{h \cdot t}{a}}$.
+4. Then $\text{span} \approx a\cdot n = \sqrt{aht}$. That is, $\text{span} \approx c \cdot \sqrt{t}$ with $c^2 = a\cdot h$.
+
+
+Since both $a$ and $h$ are expected to be fractions ($h$ is a simple fraction as it was for the linear machines), their product $c^2$ is also expected to be a simple fraction. Note that, $c$ itself can be irrational.
+
+For example, if $c^2 = 2$, which is the commonest value observed among `BB(5)` counters, then we can take $a = 2$ (one new cell at each end per round trip) and $h = 1$ (the head runs across at full speed). Then $\text{span} \approx \sqrt{2t}$. The machine `1RB---_0RC0RE_1LD1RC_0RD1LE_1LB1LD` has its `t-law` as: $1.41403\cdot \sqrt{t}$, and $1.41403^2 = 1.99948$.
+
+There were some 749 counters in the 20k sample for `BB(5)`,
+
+- [x] 60.5% have $c^2$ within 0.2% of a fraction with denominator ≤ 6. The normal distribution value for this chance is 11.5% of machines only! So, this is a significant thing.
+- [x] At the stricter denominator ≤ 4 and within 0.1% of a fraction, we see 28.3% of machines against the normal value of 2.9%.
+
+So, there is a significant pull towards rational fractions as is expected from the theory we developed a few moments ago. The commonest values are 2, 1, 4/3, 4, 3/2, 8/3, 2/3 and 3. 
+
+{{ figure(src="assets/figure_3_bouncers.png", alt="Common c^2 spread for bouncers", caption="Distribution of $c^2$ for the 749 $\sqrt{t}$ machines in the `BB(5)` sample. The mass sits on simple fractions (dashed).") }}
+
+## The $t^{\frac{1}{3}}$ class
+
+There were only 4 machines in a sample of 20k which were of this growth class! These machines grow as $c \cdot t^{\frac{1}{3}}$ and again we want to know if $c^3$ (not $c$ or $c^2$ here) is a clean fraction or not.
+
+In the `BB(4)` sample, we noticed that 3 machines had $c \approx 1.4424$ which means $c^3 \approx 3.02$. The fourth has $c^3 = 6.11$, close to 6.
+
+In the `BB(5)` sample:
+
+- [x] Two machines (`1RB1LA_1LA1RC_0RD0LB_0LA1RE_---1RD` and `1RB1LA_1LC0RD_0LA1RA_0LE1RD_---0RB`) have **identical laws**, $2.2895t^{\frac{1}{3}} − 0.979$. And $2.2895^3 = 12.00$! Isn't that fucking sick!
+
+- [x] One has $2.892t^{\frac{1}{3}} − 2.36$, so $c^3 \approx 23.8$ if we cube the coefficient. That is close to 24, but not exactly.
+
+- [x] The last one has a law with $c^3 \approx 2.94$, near 3, but not exactly.
+
+These deviations from exact fractions is kinda expected. To get actual values we'd have to sample our checkpoints too and then average, then do multiple runs and average and so on. But for now this is good enough.
 
 ---
 
-This should be fine for this post. In the [next post](purge12.github.io/blog/busy-beaver-exploration-3/) I'll be talking about the `rate` for `bouncers` and the $t^{\frac{1}{3}}$ classes, define `counters` and the whole timing part I hinted at here, and finish with the **Pisot number conjecture**.
+And we're done with growth classes! In the [next post](purge12.github.io/blog/busy-beaver-exploration-3/) I'll be talking about `counters` and the whole timing part I hinted at here, and finish with the **Pisot number conjecture**.
