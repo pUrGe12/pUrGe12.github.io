@@ -57,7 +57,7 @@ But then you go to `BB(3)`, that's 3 working states with a separate halt state. 
 
 [Nick Drozd](https://nickdrozd.github.io/) has written a lot about Busy Beavers, he'll obviously do a better job at explaining things about its history and current events! I am not even gonna try to do that, but I'll finish off the intro in a few more lines.
 
-The `BB(4)` has to find its champion in a pool of 25.6 Billion possible machines, and to solve `BB(5)` you have to find the champion within $>21^10$ possible machines. The answer to `BB(5)` is `47,176,870` and it was found in 2024. The search space grows extremely fast and is already extremely large. This with the halting problem means that each new value of `BB(n)` has to be tackled independently.
+The `BB(4)` has to find its champion in a pool of 25.6 Billion possible machines, and to solve `BB(5)` you have to find the champion within $>21^{10}$ possible machines. The answer to `BB(5)` is `47,176,870` and it was found in 2024. The search space grows extremely fast and is already extremely large. This with the halting problem means that each new value of `BB(n)` has to be tackled independently.
 
 We have a champion for `BB(5)` and `BB(6)` has contenders but no proofs as of the time of writing.
 
@@ -148,15 +148,15 @@ The `speed` of this machine is $\frac{1}{3}$. It's just a nomenclature I came up
 
 ## The runs
 
-So, I pulled the machines from BB's wiki. Then we have to simulate it. Not a very tough job with LLMs. I ran each machine for $2^22$ iterations, and recorded its span at 49 different checkpoints. Its **not** particularly useful to have the span at EVERY checkpoint because **Basin** will doesn't need that much data, it'll just slow it down. The second reason is that, spans don't change very frequently!
+So, I pulled the machines from BB's wiki. Then we have to simulate it. Not a very tough job with LLMs. I ran each machine for $2^{22}$ iterations, and recorded its span at 49 different checkpoints. Its **not** particularly useful to have the span at EVERY checkpoint because **Basin** will doesn't need that much data, it'll just slow it down. The second reason is that, spans don't change very frequently!
 
 In particular, at every $t_k$ iteration, we recorded the span:
 
 $$
-t_k = \text{round}(2^(10 + \frac{k}{4})), k = 0, 1, 2, ..., 48.
+t_k = \text{round}(2^{10 + \frac{k}{4}}), k = 0, 1, 2, ..., 48.
 $$
 
-And, the first few spans (from $2^10$ up to just under $2^12$) which amounts of 8 of these 49 ones, are discarded. If you think about it, the machine is just starting out, so these don't really capture the **growth class** we're looking for.
+And, the first few spans (from $2^{10}$ up to just under $2^{12}$) which amounts of 8 of these 49 ones, are discarded. If you think about it, the machine is just starting out, so these don't really capture the **growth class** we're looking for.
 
 The final dataset is then a table of `span` values for 41 different `times` for each machine.
 

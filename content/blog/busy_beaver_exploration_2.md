@@ -34,7 +34,7 @@ Basin has no `log` functionality (I know I made it, but `log` with classical AI 
 
 So for each machine, we run both the `t-fit` and the `u-fit` and to decide between the two, we again need to use some heuristics. There are two rules:
 
-1. A `u-fit` is allowed only if the raw slope from $2^20$ to $2^22$ is at most $0.4$. If the data grows faster than $t^0.4$, the `u-fit` is thrown out and the `t-fit` wins.
+1. A `u-fit` is allowed only if the raw slope from $2^{20}$ to $2^{22}$ is at most $0.4$. If the data grows faster than $t^{0.4}$, the `u-fit` is thrown out and the `t-fit` wins.
 
 We picked 0.4 because its just less than `sqrt(t)`.
 
@@ -58,7 +58,7 @@ Alright, with that out of the way, we're ready to see growth classes. Let me fir
 
 3. If `u-fit` comes out, the **growth class** is defined to be `log` for that machine.
 
-4. If `t-fit` comes out, we compute the formula's **local-exponent** at $t = 2^22$. 
+4. If `t-fit` comes out, we compute the formula's **local-exponent** at $t = 2^{22}$. 
 
 The `local-exponent` is the slope of the log-log plot for the formula at the end of the window. Its like taking the `log` of both sides of the equation and then trying to compute the **slope** because the **slope** is the **exponent** and hence the **growth class**. So,
 
@@ -87,7 +87,7 @@ Let me show you some examples. You can work some of these out if you want using 
 
 3. `1RB---_0RC---_1LD1RC_0LE1RD_0RB0RC`: This has a raw slope of about `0.5`, so no `u-law` for this guy. The `t-law` is $1.4146\cdot \sqrt{t} − 2.87$, and $\alpha \approx 0.50 \implies$ a $\sqrt{t}$ growth.
 
-4. `1RB---_0RC1RC_1LD1RA_1LE0RD_1RC0LE`: This is interesting because the `span` for this was only 59 at $t = 2^22$!. The raw slope is far below 0.4. So we use the `u-law` which is $3.0176\cdot \log(t) − 6.96$, and the growth class is `log`.
+4. `1RB---_0RC1RC_1LD1RA_1LE0RD_1RC0LE`: This is interesting because the `span` for this was only 59 at $t = 2^{22}$!. The raw slope is far below 0.4. So we use the `u-law` which is $3.0176\cdot \log(t) − 6.96$, and the growth class is `log`.
 
 ## The rate
 
@@ -95,8 +95,8 @@ For a `t-fit` like $\text{span} = c \cdot t^p$, $\alpha$ is an estimate of **p**
 
 | class | rate | meaning |
 |---|---|---|
-| linear | $\frac{f(2^22)}{2^22}$ | cells per step (speed) |
-| $t^p$ ($\sqrt{t}$, $t^{\frac{1}{3}}$, $t^{\frac{2}{3}}$) | $\frac{f(2^22)}{(2^22)^p}$ | the c in $\text{span} \approx c \cdot t^p$ |
+| linear | $\frac{f(2^{22})}{2^{22}}$ | cells per step (speed) |
+| $t^p$ ($\sqrt{t}$, $t^{\frac{1}{3}}$, $t^{\frac{2}{3}}$) | $\frac{f(2^{22})}{(2^{22})^p}$ | the c in $\text{span} \approx c \cdot t^p$ |
 | $\log$ | $f(\log(t) = 22.5) − f(\log(t) = 21.5)$ | cells gained per doubling of t |
 | bounded | the span itself | how many cells it uses |
 
