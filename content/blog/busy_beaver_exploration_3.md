@@ -81,6 +81,71 @@ $$
 
 where $t_b$ is the last new-cell time, $t_a$ is the one $q$ new cells earlier.
 
-### Counters count in exact algebraic bases
+### Pisot Numbers
 
-Now this was a pretty interesting observation. 
+Now this was a pretty interesting observation. We find that the time factors $F$ are not random decimals! They match, to 5 or 6 digits, roots of simple **integer polynomials**! An **algebraic number** is just a **root of a polynomial** with integer coefficients.
+
+| time factor $F$ | meaning: base $\beta$, cells per digit $k$ | records | distinct growth sequences |
+|---|---|---|---|
+| $\sqrt{2}$ | binary, 2 cells per digit | 140,307 | 31,636 |
+| $2$ | binary, 1 cell per digit | 81,492 | 11,011 |
+| $2^{1/3}$ | binary, 3 cells per digit | 31,439 | 12,770 |
+| $\phi = 1.618034$ | Fibonacci, $x^2 = x + 1$, 1 cell per digit | 15,054 | 4,235 |
+| $2^{1/4}$ | binary, 4 cells per digit | 6,880 | 3,883 |
+| $\sqrt{3}$ | ternary, 2 cells per digit | 5,631 | 2,024 |
+| $2^{4/9} = 1.360790$ | candidate, unchecked (maybe base 16, 9 cells per digit) | 4,718 | 2,927 |
+| $2^{2/3}$ | binary, 3 cells per 2 digits (same as base 4, 3 cells per digit) | 3,102 | 1,332 |
+| $3^{1/3}$ | ternary, 3 cells per digit | 1,623 | 851 |
+| $\sqrt{\\varphi}$ | Fibonacci, 2 cells per digit | 614 | 388 |
+| $1.465571$ | Narayana's cows constant, $x^3 = x^2 + 1$ | 476 | 309 |
+| $1.324718$ | plastic number, $x^3 = x + 1$ (the smallest Pisot number) | 338 | 209 |
+| $\sqrt{1+\\sqrt{2}}$ | Pell / silver ratio $1 + \\sqrt{2}$ ($x^2 = 2x + 1$), 2 cells per digit | 302 | 192 |
+| $\sqrt{2+\\sqrt{2}} = 1.847759$ | base $2 + \\sqrt{2}$ ($x^2 = 4x - 2$), 2 cells per digit | 189 | 148 |
+| $1.754878$ | plastic number squared | 184 | 134 |
+| $2^{1/6}$, $3^{1/4}$, $2^{1/5}$ | more cells per digit | 138, 124, 12 | – |
+| $1.839287$ | tribonacci constant, $x^3 = x^2 + x + 1$ | 101 | 53 |
+| $\sqrt{3/2}$ | **rational base $3/2$**, 2 cells per digit | 97 | 67 |
+| $\phi^{1/3}$ | Fibonacci, 3 cells per digit | 27 | 23 |
+| $\approx 1.5$ | irregular, no fixed base (Part 5.6) | 8 | 1 behaviour |
+| unidentified | | 4,369 | – |
+
+This table is insanely important. Because all the numbers that you see there (ALMOST all) form a specific family called `Pisot numbers`.
+
+A **Pisot number** is a real number $\beta > 1$ such that:
+
+1. $\beta$ is an **algebraic integer**: a root of a polynomial with integer coefficients whose leading coefficient is 1 (like $x^2 − x − 1$, not like $2x − 3$);
+2. All the other roots (its "conjugates") have absolute value strictly less than 1.
+
+So, look at all the `bases` (NOT the $F$ values that the table's column 1 lists. Bases are there in words with column 2):
+
+- [x] $\varphi$: $x^2 - x - 1$ has roots $1.618$ and $-0.618$. $|-0.618| < 1$ ✓. Pisot.
+- [x] $2$, $3$ (and $16$): integers. Their polynomial $x - 2$ has no other roots, so they are Pisot automatically.
+- [x] $1 + \sqrt{2}$: $x^2 - 2x - 1$ has roots $2.414$ and $-0.414$ ✓.
+- [x] $2 + \sqrt{2}$: $x^2 - 4x + 2$ has roots $3.414$ and $0.586$ ✓.
+- [x] plastic ($x^3 - x - 1$): the other two roots are complex, with modulus $0.87$ ✓.
+- [x] tribonacci ($x^3 - x^2 - x - 1$): the others have modulus $0.74$ ✓.
+- [x] Narayana ($x^3 - x^2 - 1$): the others have modulus $0.83$ ✓.
+- [x] $\text{plastic}^2$ ✓ (any power of a Pisot number is Pisot).
+- [x] $3/2$: root of $2x - 3$. The leading coefficient is $2$, not $1$, so it is not an algebraic integer and `not Pisot`.
+
+So, a hypothesis like "small machines ALMOST count is Pisot base" is pretty useless because not only is it obviously false (3/2 is not Pisot), it doesn't do much for us.
+
+We kinda also EXPECT **Pisot numbers** to show up because `Christiane Frougny` in 1992 proved that when $\beta$ is a **Pisot number**, "normalisation" in base $\beta$ (turning any digit string into the base $\beta$ representation, which includes doing the carries) can be done by a **finite automaton**: a device with a fixed, finite memory that reads the digits once. And Turing Machines ARE finite automation! So, maybe it makes sense.
+
+Sadly, we have base $3/2$ machines, for example this one: `1RB1RA_1LC0RD_---1LD_0LE1LE_0RA0LD` you can simulate it and run the above steps to see that it indeed does count in base $3/2$.
+
+This figure shows the tape of three counters at 120 consecutive increments, low digit at the left:
+
+1. Binary shows the familiar "ruler" pattern that is, the lowest cell flips every increment, the next every second increment, the next every fourth, and so on.
+
+2. Base $3/2$ shows carries of irregular length, because how far a carry runs depends on the digits in a way that never repeats regularly.
+
+{{ figure(src="assets/figure_4_base_spacetimes.png", alt="Different Bases compared", caption="The counter’s tape at 120 consecutive increment") }}
+
+To be fair, maybe there is a higher abstraction over which we can include 3/2 bases too, (not rational numbers! Cause that's boring and stupid). But yeah, this is about as far as I went in this scene.
+
+The peculiar thing is, when I ran this for longer times ($2^32$ steps, my laptop really cried hard, 22 cores 100% utilized for 20 hours straight), Rational bases other than 3/2 were just not there! No records lie within $10^{-3}$ of $4/3$, $5/3$, $5/2$ or $\sqrt{4/3}$. 7 records sit near $\sqrt{5/2}$ tho but I didn't check them cleanly. Maybe this means something too?
+
+---
+
+Right so about time for this one. I'm trying to keep posts limited to what the title suggests. [Next up](purge12.github.io/blog/busy-beaver-exploration-4/), we'll talk about **roughness** and make some predictions.
