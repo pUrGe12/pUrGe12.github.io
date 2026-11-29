@@ -9,6 +9,7 @@ tags = ["blog"]
 
 [extra]
 lang = "en"
+math = true
 +++
 
 For background on what's happening, see [this post](purge12.github.io/blog/busy-beaver-exploration/).

@@ -9,6 +9,7 @@ tags = ["blog"]
 
 [extra]
 lang = "en"
+math = true
 +++
 
 > This is going to be long. Welcome to part 1. This is the setup!

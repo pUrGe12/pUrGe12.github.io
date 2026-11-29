@@ -9,6 +9,7 @@ tags = ["blog"]
 
 [extra]
 lang = "en"
+math = true
 +++
 
 If you haven't seen the previous ones, do so. This is a countinuation.
@@ -70,6 +71,16 @@ Isn't that awesome! Unfortunately, **Basin's** equation gives me the slope only.
 So, we measure the timing instead. That is, the exact time when the span increases, and took the ratios between them to get the base. To write $N$ in base $\beta$ you need about $\log_{\beta}(N)$ digits. So a new digit, and with it new tape cells, appears each time $N$ grows by a factor $\beta$.
 In **Fibonacci** for example, a new digit appears when $N$ reaches 1, 2, 3, 5, 8, 13, ...: each threshold is about $\phi$ times the last. If each digit uses $k$ cells of tape (some machines use 2 or 3 cells to encode one digit), then the span grows by one cell each time $N$ grows by a factor $\beta^(\frac{1}{k})$.
 
+So, yeah we ended up measuring the timing when the span grew and that led us directly to the base, as I showed in the example above. We use this to define the `time factor`:
 
+The **time factor** per new cell is the `average ratio` between successive new-cell times:
 
+$$
+F = (\frac{t_b}{t_a})^(\frac{1}{q})
+$$
 
+where $t_b$ is the last new-cell time, $t_a$ is the one $q$ new cells earlier.
+
+### Counters count in exact algebraic bases
+
+Now this was a pretty interesting observation. 
