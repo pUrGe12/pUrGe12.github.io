@@ -251,7 +251,7 @@ note = "How could I not. The OG self-help book. Reading this, I started my inves
 star = true
 
 [[extra.shelves]]
-title = "Biographies"
+title = "Biographies/Autobiographies"
 note = "How could you have lived, but not have a story to tell"
 
 [[extra.shelves.books]]
@@ -273,6 +273,11 @@ note = "Richard won the pulitzer's prize for this book. Its extremely detailed, 
 title = "Rudyard Kipling"
 author = "Andrew Lycett"
 note = "Kipling's biography, as big as the fucking Bible I swear. It took a while, was slow in the beginnings and tougher to stay engaged. His ideas made up for it."
+
+[[extra.shelves.books]]
+title = "Dreams from My Father"
+author = "Barack Obama"
+note = "Underway"
 
 [[extra.shelves]]
 title = "random stories"
