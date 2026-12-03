@@ -288,11 +288,6 @@ title = "Dan Brown books"
 author = "Dan Brown"
 note = "The first two books are my favourite, after that it goes downhill for me. But I have read almost all the books now in here."
 
-[[extra.shelves.books]]
-title = "Dan Brown books"
-author = "Dan Brown"
-note = "The first two books are my favourite, after that it goes downhill for me. But I have read almost all the books now in here."
-
 +++
 
 I have written about some of these in more depth; the ones with enough in them to write about. I try to extract meaning from every book I read and it obviously doesn't work out that well, so I figured a better way is to sometimes just appreciate them and move on. Like you must with life.
