@@ -146,7 +146,7 @@ star = true
 [[extra.shelves.books]]
 title = "The Master and Margarita"
 author = "Mikhail Bulgakov"
-note = "Underway"
+note = "Kinda a haywire story to be honest. I didn't see a point to what's happening and why, but that might be the point in-and-of-itself. I think the story is an allegory to the unpredictableness/role of luck/fate in one's life. Only here, fate is the devil, and the devil is kinder than god."
 
 [[extra.shelves.books]]
 title = "Crime and Punishment"

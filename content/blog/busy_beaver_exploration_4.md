@@ -1,6 +1,6 @@
 +++
-title = "Roughness and cryptids/hard-machines identification"
-date = 2026-11-29
+title = "hard-machines identification and macro rules for small Turing Machines"
+date = 2026-11-30
 draft = false
 
 [taxonomies]
@@ -61,4 +61,47 @@ Every **holdout** is rougher than the `99th` percentile of random 6-state machin
 
 Well yes, partly this is by construction, since the smooth kinds were removed by the automated checkers. But still its a pretty cool thing. So, even WITHOUT explicit theorem checking, just by fitting a curve and measuring errors, we can detect the hard machines!
 
- 
+### Roughness doesn't detect halting
+
+This shouldn't come as a surprise. Duh it doesn't. But, just to give you a concrete example, `antihydra` is **probably** non-halting. It hasn't been proved yet, but it hasn't halted till date. If we compute the law for `antihydra` its precisely: $1.377\cdot \sqrt{t} + 5.72$ which is a normal $\sqrt{t}$ plot, and the error is quite low.
+
+The 20 top halters of `BB(5)` are **rough** too: the 19 in the $\sqrt{t}$ class have $c = 1.37\to 1.92$. They are mostly one family near $c \approx 1.9$ that halts around $11.8$ million steps. All are rougher than $98.7%$ of non-halting `BB(5)` $\sqrt{t}$ machines.
+
+So, even though roughness is NOT a signal for halting, it seems that all halting machines tend to be rough.
+
+{{ figure(src="assets/figure_2_roughness.png", alt="Roughness of different BB(n) machines", caption="Roughness within the $\sqrt{t}$ class") }}
+
+This image for example show the roughness within the $\sqrt{t}$ for the `BB(5)` non-halting machines, random 6-state machines and `BB(6)` **holdouts** (cumulative distributions), with the cryptids as ticks. The holdouts **are separated** from ordinary machines; the cryptids are not separated from other holdouts.
+
+---
+
+## The BB(5) champion and macro steps
+
+At this point, I wanted to closely analyse the `BB(5)` champion. The champion is `1RB1LC_1RC1RB_1RD0LE_1LA1LD_1RZ0LA`. People. after a lot of study found out that if you define a quantity like $C(n)$ which means "a single block of n ones, with the head at its left end in state A" (blank tape is $C(0)$) then the machine moves from one such configuration to the next by the following **macro steps** (big chunks of many ordinary steps):
+
+- $C(3k) \to C(5k + 6)$, taking $5k^2 + 19k + 15$ steps;
+- $C(3k + 1) \to C(5k + 9)$, taking $5k^2 + 25k + 27$ steps;
+- $C(3k + 2)$ → halt.
+
+That is what makes it **Collatz-like**. The rules for application split based on the remainder when divded by 3.
+
+The trajectory is n = 0, 6, 16, 34, 64, 114, 196, 334, 564, 946, 1584, 2646, 4416, 7366, 12284. Then $12284 = 3\cdot 4094 + 2$, which is the halt case. It halts at step $47,176,870$.
+
+But now let's generalize the champion. Suppose a machine has **macro steps** that multiply its size: $n \to \lambda \cdot n$, $\text{span} \prop n$ and overall $\text{span} \prop t^{p}$.
+
+- Each macro step multiplies the span by $\lambda$.
+- Since $\text{span} \prop t^p$, multiplying the span by $\lambda$ means multiplying $t$ by $\almbda^{\frac{1}{p}}$.
+- Every macro step looks like the last one scaled up (the tape is a bigger copy of the same picture). So the **shape** of $\frac{\text{span}}{t^p}$ repeats every time $t$ grows by the factor $\lambda^{\frac{1}{p}}$. That is a **log-periodic wobble**, with period $\lambda^{\frac{1}{p}}$ in time.
+- The champion has $\lambda = 5/3$ and $p = 1/2$, so the period is $(5/3)² = 25/9$ which is what we found before too.
+
+We can apply the same analysis to `antihydra` before running the simulation! In this case the $\lambda = 3/2$ as each macro step costs about $(3/4)\cdot b^2$ steps. As with the champion, the costs form a geometric series, so $t \prop b^2$, and since $span \prop b$, $p = 1/2$.
+
+So, the period in time is $\lambda^(1/p) = (3/2)^2 = 2.25$.
+
+Then we simulated `Antihydra's` span densely and the period measured was `2.251`. That's in stark agreement!
+
+The reason I came here is because these machines have a **periodic wobble in log t space**. Look at this image:
+
+{{ figure(src="assets/figure_6_wobble.png", alt="Wobble nature", caption="Top: residual of ln span after a straight-line fit in ln t, for three cryptids and an ordinary `BB(5)` bouncer. Bottom: the multiplier $\lambda$ (span ratio between successive wobble minima) for every detection; dashed lines mark simple fractions") }}
+
+
