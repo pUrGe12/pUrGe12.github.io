@@ -18,8 +18,8 @@ hero = "assets/books/shelf-hero.jpg"
 # renders on its own at the bottom.
 
 [[extra.shelves]]
-title = "The series I grew up on"
-note = "Where it started. I was twelve and these were the whole world."
+title = "My Oldies"
+note = "They helped me develop this bug/feature"
 feature = "greenlights"
 
 [[extra.shelves.books]]
@@ -95,7 +95,7 @@ note = "The one book which sparked my interest in computer science, and everythi
 star = true
 
 [[extra.shelves]]
-title = "Minds and how they work"
+title = "Phycological sciences"
 feature = "iwoz"
 
 [[extra.shelves.books]]
@@ -134,7 +134,7 @@ note = "My first book on evolutionary biology, and boy was it done right."
 
 [[extra.shelves]]
 title = "The Russians"
-note = "Stories I have absolutely cherished."
+note = "The only fiction worth reading tbh"
 feature = "pursuit_of_happyness"
 
 [[extra.shelves.books]]
@@ -162,10 +162,10 @@ status = "unfinished"
 [[extra.shelves.books]]
 title = "Anna Karenina"
 author = "Leo Tolstoy"
-note = "Another melodrama, and it reminded me of Malena. Completely unrelated films, but I always pictured her."
+note = "Another melodrama, and it reminded me of Malena. Its not that unrelated if you think about it. The idea is on women who dream, vs how society sees that."
 
 [[extra.shelves]]
-title = "Absurdism and the uncomfortable ones"
+title = "Absurdism"
 feature = "cant_hurt_me"
 
 [[extra.shelves.books]]
