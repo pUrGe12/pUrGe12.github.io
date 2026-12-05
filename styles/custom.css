@@ -46,7 +46,7 @@
 /* ---- Featured post cards on the home page ------------------------------- */
 
 /* Three to a row, and grid-auto-rows keeps every card the same size no matter
-   how long its title or blurb runs. */
+   how long its title runs. */
 .tl-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -131,17 +131,6 @@
 
 .tl-card:hover .tl-card-title {
   text-decoration-thickness: 2px;
-}
-
-/* Clamped so a long blurb cannot push one card taller than its neighbours. */
-.tl-card-blurb {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-  overflow: hidden;
-  font-size: 0.9rem;
-  line-height: 1.5;
 }
 
 .tl-card-meta {
