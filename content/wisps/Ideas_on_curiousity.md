@@ -9,6 +9,7 @@ tags = ["Life"]
 
 [extra]
 lang = "en"
+banner = "assets/banners/ideas-on-curiosity.jpg"
 +++
 
 “What makes you think it is true?”

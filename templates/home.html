@@ -76,11 +76,6 @@
         {% endif %}
         <div class="tl-card-body">
           <span class="tl-card-title">{{ post.title }}</span>
-          {% if item.blurb %}
-          <p class="tl-card-blurb">{{ item.blurb }}</p>
-          {% elif post.description %}
-          <p class="tl-card-blurb">{{ post.description }}</p>
-          {% endif %}
           <span class="tl-card-meta">{{ post.date | date }}</span>
         </div>
       </a>
