@@ -12,15 +12,69 @@ display_tags = true
 truncate_summary = false
 hero = "assets/books/shelf-hero.jpg"
 
-# The shelves below are the lists; `feature` names a book in content/books/
-# that got a page of its own, and the template hangs its card off the shelf,
-# alternating sides down the page. Drop the `feature` line and the shelf just
-# renders on its own at the bottom.
+# Biographies and autobiographies are their own section, above the shelves.
+# Every write-up in content/books/ whose category is one of `categories`
+# gets a card there by itself, newest first; the books below are the rest,
+# listed with a note like any shelf.
+
+[extra.lives]
+title = "Biographies & autobiographies"
+note = "How could you have lived, but not have a story to tell"
+categories = ["Biography", "Autobiography"]
+
+[[extra.lives.books]]
+title = "The Long walk to Freedom"
+author = "Nelson Mandela"
+note = ""
+
+[[extra.lives.books]]
+title = "Wings of fire"
+author = "APJ Abdul Kalam"
+note = ""
+
+[[extra.lives.books]]
+title = "Open"
+author = "Andre Agassi"
+note = ""
+
+[[extra.lives.books]]
+title = "Alan Turing: The Enigma"
+author = "Andrew Hodges"
+note = ""
+
+[[extra.lives.books]]
+title = "Masters of Doom"
+author = "David Kushner"
+note = "Gave some excellent perspective on how smart Carmack really was, and why the two Johns were the equivalent of the two Steves in the world of computing."
+
+[[extra.lives.books]]
+title = "That Will Never Work"
+author = "Marc Randolph"
+note = "A book about ideas, and about accepting when you are not the right person for one, then finding the right thing to do instead. It's a light enough read."
+
+[[extra.lives.books]]
+title = "Oscar Wilde"
+author = "Richard Ellmann"
+note = "Richard won the pulitzer's prize for this book. Its extremely detailed, and the stories of Wilde's wit through his own letters is insane. Tough read."
+
+[[extra.lives.books]]
+title = "Rudyard Kipling"
+author = "Andrew Lycett"
+note = "Kipling's biography, as big as the fucking Bible I swear. It took a while, was slow in the beginnings and tougher to stay engaged. His ideas made up for it."
+
+[[extra.lives.books]]
+title = "Dreams from My Father"
+author = "Barack Obama"
+note = "This is Obama's story before he became president, so more about where he gets his values and learnings from. Lovely book."
+
+# The shelves come after that. `feature` names a book in content/books/ that
+# got a page of its own, and the template hangs its card off the shelf,
+# alternating sides down the page. Without a `feature` line a shelf just
+# sits in the grid below those rows.
 
 [[extra.shelves]]
 title = "My Oldies"
 note = "They helped me develop this bug/feature"
-feature = "greenlights"
 
 [[extra.shelves.books]]
 title = "The Percy Jackson universe"
@@ -76,7 +130,6 @@ star = true
 
 [[extra.shelves]]
 title = "Maths, systems and computation"
-feature = "steve_jobs"
 
 [[extra.shelves.books]]
 title = "Chaos"
@@ -96,7 +149,6 @@ star = true
 
 [[extra.shelves]]
 title = "Phycological sciences"
-feature = "iwoz"
 
 [[extra.shelves.books]]
 title = "Moonwalking with Einstein"
@@ -115,7 +167,6 @@ note = "Fuck up, but own it, and recover. The man really liked to live."
 
 [[extra.shelves]]
 title = "Us, as a species"
-feature = "the_code_breaker"
 
 [[extra.shelves.books]]
 title = "Sapiens"
@@ -135,7 +186,6 @@ note = "My first book on evolutionary biology, and boy was it done right."
 [[extra.shelves]]
 title = "The Russians"
 note = "The only fiction worth reading tbh"
-feature = "pursuit_of_happyness"
 
 [[extra.shelves.books]]
 title = "White Nights"
@@ -166,7 +216,6 @@ note = "Another melodrama, and it reminded me of Malena. Its not that unrelated 
 
 [[extra.shelves]]
 title = "Absurdism"
-feature = "cant_hurt_me"
 
 [[extra.shelves.books]]
 title = "The Trial"
@@ -196,7 +245,6 @@ note = "I knew what to expect. It's hard to escape the logic he presented, and t
 
 [[extra.shelves]]
 title = "Lives, ordinary and otherwise"
-feature = "shoe_dog"
 
 [[extra.shelves.books]]
 title = "The Alchemist"
@@ -251,36 +299,7 @@ note = "How could I not. The OG self-help book. Reading this, I started my inves
 star = true
 
 [[extra.shelves]]
-title = "Biographies/Autobiographies"
-note = "How could you have lived, but not have a story to tell"
-
-[[extra.shelves.books]]
-title = "Masters of Doom"
-author = "David Kushner"
-note = "Gave some excellent perspective on how smart Carmack really was, and why the two Johns were the equivalent of the two Steves in the world of computing."
-
-[[extra.shelves.books]]
-title = "That Will Never Work"
-author = "Marc Randolph"
-note = "A book about ideas, and about accepting when you are not the right person for one, then finding the right thing to do instead. It's a light enough read."
-
-[[extra.shelves.books]]
-title = "Oscar Wilde"
-author = "Richard Ellmann"
-note = "Richard won the pulitzer's prize for this book. Its extremely detailed, and the stories of Wilde's wit through his own letters is insane. Tough read."
-
-[[extra.shelves.books]]
-title = "Rudyard Kipling"
-author = "Andrew Lycett"
-note = "Kipling's biography, as big as the fucking Bible I swear. It took a while, was slow in the beginnings and tougher to stay engaged. His ideas made up for it."
-
-[[extra.shelves.books]]
-title = "Dreams from My Father"
-author = "Barack Obama"
-note = "Underway"
-
-[[extra.shelves]]
-title = "random stories"
+title = "Easy reads"
 note = "A collection of books I read once a while"
 
 [[extra.shelves.books]]
@@ -292,6 +311,21 @@ note = "This was really a collection of a stories written by Oscar Wilde, includ
 title = "Dan Brown books"
 author = "Dan Brown"
 note = "The first two books are my favourite, after that it goes downhill for me. But I have read almost all the books now in here."
+
+[[extra.shelves.books]]
+title = "Sita: Warrior of Mithila"
+author = "Amish"
+note = ""
+
+[[extra.shelves.books]]
+title = "The Girl on the Train"
+author = "Paula Hawkins"
+note = ""
+
+[[extra.shelves.books]]
+title = "Twilight: New Moon"
+author = "Stephenie Meyer"
+note = ""
 
 +++
 
