@@ -25,17 +25,17 @@ categories = ["Biography", "Autobiography"]
 [[extra.lives.books]]
 title = "The Long walk to Freedom"
 author = "Nelson Mandela"
-note = ""
+note = "This is Mandela's story in whole. I love this book. There is no one more inspiring than Mandela. No one."
 
 [[extra.lives.books]]
 title = "Wings of fire"
 author = "APJ Abdul Kalam"
-note = ""
+note = "Dr. Kalam's journey to Sarabai's right hand and before the first Indian rocket was launched."
 
 [[extra.lives.books]]
 title = "Open"
 author = "Andre Agassi"
-note = ""
+note = "This is a book on contradictions as Agassi loves to remind you. Its about pushing and breaking and being human too."
 
 [[extra.lives.books]]
 title = "Alan Turing: The Enigma"
@@ -315,17 +315,17 @@ note = "The first two books are my favourite, after that it goes downhill for me
 [[extra.shelves.books]]
 title = "Sita: Warrior of Mithila"
 author = "Amish"
-note = ""
+note = "Hmm. Good take I would say. It was fun while it lasted but I have no intention of completing the series."
 
 [[extra.shelves.books]]
 title = "The Girl on the Train"
 author = "Paula Hawkins"
-note = ""
+note = "Fun story, I sort of expected how things will turn out, interesting concept."
 
 [[extra.shelves.books]]
 title = "Twilight: New Moon"
 author = "Stephenie Meyer"
-note = ""
+note = "I got this as a birthday gift so had to read it. Only once, didn't like it. Everyone's a fucking child."
 
 +++
 
