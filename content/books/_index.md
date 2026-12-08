@@ -12,69 +12,15 @@ display_tags = true
 truncate_summary = false
 hero = "assets/books/shelf-hero.jpg"
 
-# Biographies and autobiographies are their own section, above the shelves.
-# Every write-up in content/books/ whose category is one of `categories`
-# gets a card there by itself, newest first; the books below are the rest,
-# listed with a note like any shelf.
-
-[extra.lives]
-title = "Biographies & autobiographies"
-note = "How could you have lived, but not have a story to tell"
-categories = ["Biography", "Autobiography"]
-
-[[extra.lives.books]]
-title = "The Long walk to Freedom"
-author = "Nelson Mandela"
-note = "This is Mandela's story in whole. I love this book. There is no one more inspiring than Mandela. No one."
-
-[[extra.lives.books]]
-title = "Wings of fire"
-author = "APJ Abdul Kalam"
-note = "Dr. Kalam's journey to Sarabai's right hand and before the first Indian rocket was launched."
-
-[[extra.lives.books]]
-title = "Open"
-author = "Andre Agassi"
-note = "This is a book on contradictions as Agassi loves to remind you. Its about pushing and breaking and being human too."
-
-[[extra.lives.books]]
-title = "Alan Turing: The Enigma"
-author = "Andrew Hodges"
-note = "I love that guy. No homo. His ideas are what I think is a true invention, something different from the mimetic framework which most other ideas are".
-
-[[extra.lives.books]]
-title = "Masters of Doom"
-author = "David Kushner"
-note = "Gave some excellent perspective on how smart Carmack really was, and why the two Johns were the equivalent of the two Steves in the world of computing."
-
-[[extra.lives.books]]
-title = "That Will Never Work"
-author = "Marc Randolph"
-note = "A book about ideas, and about accepting when you are not the right person for one, then finding the right thing to do instead. It's a light enough read."
-
-[[extra.lives.books]]
-title = "Oscar Wilde"
-author = "Richard Ellmann"
-note = "Richard won the pulitzer's prize for this book. Its extremely detailed, and the stories of Wilde's wit through his own letters is insane. Tough read."
-
-[[extra.lives.books]]
-title = "Rudyard Kipling"
-author = "Andrew Lycett"
-note = "Kipling's biography, as big as the fucking Bible I swear. It took a while, was slow in the beginnings and tougher to stay engaged. His ideas made up for it."
-
-[[extra.lives.books]]
-title = "Dreams from My Father"
-author = "Barack Obama"
-note = "This is Obama's story before he became president, so more about where he gets his values and learnings from. Lovely book."
-
-# The shelves come after that. `feature` names a book in content/books/ that
-# got a page of its own, and the template hangs its card off the shelf,
-# alternating sides down the page. Without a `feature` line a shelf just
-# sits in the grid below those rows.
+# The shelves below are the lists; `feature` names a book in content/books/
+# that got a page of its own, and the template hangs its card off the shelf,
+# alternating sides down the page. Drop the `feature` line and the shelf just
+# renders on its own after those rows. Biographies sit above all of them.
 
 [[extra.shelves]]
 title = "My Oldies"
 note = "They helped me develop this bug/feature"
+feature = "greenlights"
 
 [[extra.shelves.books]]
 title = "The Percy Jackson universe"
@@ -130,6 +76,7 @@ star = true
 
 [[extra.shelves]]
 title = "Maths, systems and computation"
+feature = "steve_jobs"
 
 [[extra.shelves.books]]
 title = "Chaos"
@@ -154,6 +101,7 @@ note = "Technically, its a series of short biographies which goes into SLIGHT de
 
 [[extra.shelves]]
 title = "Phycological sciences"
+feature = "iwoz"
 
 [[extra.shelves.books]]
 title = "Moonwalking with Einstein"
@@ -172,6 +120,7 @@ note = "Fuck up, but own it, and recover. The man really liked to live."
 
 [[extra.shelves]]
 title = "Us, as a species"
+feature = "the_code_breaker"
 
 [[extra.shelves.books]]
 title = "Sapiens"
@@ -191,6 +140,7 @@ note = "My first book on evolutionary biology, and boy was it done right."
 [[extra.shelves]]
 title = "The Russians"
 note = "The only fiction worth reading tbh"
+feature = "pursuit_of_happyness"
 
 [[extra.shelves.books]]
 title = "White Nights"
@@ -221,6 +171,7 @@ note = "Another melodrama, and it reminded me of Malena. Its not that unrelated 
 
 [[extra.shelves]]
 title = "Absurdism"
+feature = "cant_hurt_me"
 
 [[extra.shelves.books]]
 title = "The Trial"
@@ -250,6 +201,7 @@ note = "I knew what to expect. It's hard to escape the logic he presented, and t
 
 [[extra.shelves]]
 title = "Lives, ordinary and otherwise"
+feature = "shoe_dog"
 
 [[extra.shelves.books]]
 title = "The Alchemist"
@@ -282,6 +234,11 @@ title = "Dhalgren"
 author = "Samuel R. Delany"
 note = "The one novel I still can't finish. That's all you need to know about this."
 status = "unfinished"
+
+[[extra.shelves.books]]
+title = "The gospels of Buddha"
+author = "Paul Carus"
+note = "I wanted to learn about Buddhism, who better to teach than the Buddha himself. This is revealing but very hard to implement in real life."
 
 [[extra.shelves]]
 title = "Self-help and money"
@@ -336,6 +293,63 @@ note = "Fun story, I sort of expected how things will turn out, interesting conc
 title = "Twilight: New Moon"
 author = "Stephenie Meyer"
 note = "I got this as a birthday gift so had to read it. Only once, didn't like it. Everyone's a fucking child."
+
+# Biographies and autobiographies: their own section, the first one on the
+# page, full width with the books in two columns.
+
+[extra.lives]
+title = "Biographies & autobiographies"
+note = "How could you have lived, but not have a story to tell"
+
+[[extra.lives.books]]
+title = "The Long walk to Freedom"
+author = "Nelson Mandela"
+note = "This is Mandela's story in whole. I love this book. There is no one more inspiring than Mandela. No one."
+
+[[extra.lives.books]]
+title = "Wings of fire"
+author = "APJ Abdul Kalam"
+note = "Dr. Kalam's journey to Sarabai's right hand and before the first Indian rocket was launched."
+
+[[extra.lives.books]]
+title = "Open"
+author = "Andre Agassi"
+note = "This is a book on contradictions as Agassi loves to remind you. Its about pushing and breaking and being human too."
+
+[[extra.lives.books]]
+title = "Man's Search for Meaning"
+author = "Viktor Frankl"
+note = "This little book can teach you (I know it taught me) a lot about perseverance and holding on when there is nothing except the will which says to you to hold on. Yes, that's Kipling. I particularly didn't care much for logotherapy. The story was enough for me."
+
+[[extra.lives.books]]
+title = "Alan Turing: The Enigma"
+author = "Andrew Hodges"
+note = "I love that guy. No homo. His ideas are what I think is a true invention, something different from the mimetic framework which most other ideas are."
+
+[[extra.lives.books]]
+title = "Masters of Doom"
+author = "David Kushner"
+note = "Gave some excellent perspective on how smart Carmack really was, and why the two Johns were the equivalent of the two Steves in the world of computing."
+
+[[extra.lives.books]]
+title = "That Will Never Work"
+author = "Marc Randolph"
+note = "A book about ideas, and about accepting when you are not the right person for one, then finding the right thing to do instead. It's a light enough read."
+
+[[extra.lives.books]]
+title = "Oscar Wilde"
+author = "Richard Ellmann"
+note = "Richard won the pulitzer's prize for this book. Its extremely detailed, and the stories of Wilde's wit through his own letters is insane. Tough read."
+
+[[extra.lives.books]]
+title = "Rudyard Kipling"
+author = "Andrew Lycett"
+note = "Kipling's biography, as big as the fucking Bible I swear. It took a while, was slow in the beginnings and tougher to stay engaged. His ideas made up for it."
+
+[[extra.lives.books]]
+title = "Dreams from My Father"
+author = "Barack Obama"
+note = "This is Obama's story before he became president, so more about where he gets his values and learnings from. Lovely book."
 
 +++
 

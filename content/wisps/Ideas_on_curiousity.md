@@ -4,7 +4,7 @@ date = 2026-12-06
 draft = false
 
 [taxonomies]
-categories = ["Poetry"]
+categories = ["Essays"]
 tags = ["Life"]
 
 [extra]

@@ -11,30 +11,21 @@
 <div class="flex items-center justify-center">
   <main class="tl-wide w-full px-4 py-10">
 
-    {%- set_global shelved = 0 -%}
+    {#- Counts. A write-up never appears in a list as well, so the page holds
+        every listed book plus one card per write-up, and the hero says so.
+        The biographies section counts as a shelf. -#}
+    {%- set_global listed = 0 -%}
+    {%- set_global shelf_count = section.extra.shelves | length -%}
     {%- for shelf in section.extra.shelves -%}
     {%- set n = shelf.books | length -%}
-    {%- set_global shelved = shelved + n -%}
+    {%- set_global listed = listed + n -%}
     {%- endfor -%}
-
-    {#- The biographies section's cards: every write-up whose category is one
-        of `extra.lives.categories`, in the section's order (newest first). -#}
-    {%- set_global lives_pages = [] -%}
-    {%- set_global lives_listed = 0 -%}
     {%- if section.extra.lives is defined -%}
-    {%- for p in section.pages -%}
-    {%- set_global hit = false -%}
-    {%- if p.taxonomies.categories is defined -%}
-    {%- for c in p.taxonomies.categories -%}
-    {%- if c in section.extra.lives.categories -%}{%- set_global hit = true -%}{%- endif -%}
-    {%- endfor -%}
+    {%- set n = section.extra.lives.books | length -%}
+    {%- set_global listed = listed + n -%}
+    {%- set_global shelf_count = shelf_count + 1 -%}
     {%- endif -%}
-    {%- if hit -%}{%- set_global lives_pages = lives_pages | concat(with=p) -%}{%- endif -%}
-    {%- endfor -%}
-    {%- if section.extra.lives.books is defined -%}
-    {%- set_global lives_listed = section.extra.lives.books | length -%}
-    {%- endif -%}
-    {%- endif -%}
+    {%- set written = section.pages | length -%}
 
     <section class="tl-books-hero" aria-label="Books">
       {% if section.extra.hero %}
@@ -43,9 +34,9 @@
       <div class="tl-books-hero-text">
         <h1 class="tl-books-hero-title">{{ section.title }}</h1>
         <p class="tl-books-hero-meta">
-          {{ section.extra.shelves | length }} shelves &middot;
-          {{ shelved + lives_listed }} listed &middot;
-          {{ section.pages | length }} written about
+          {{ listed + written }} books &middot;
+          {{ written }} written about &middot;
+          {{ shelf_count }} shelves
         </p>
       </div>
     </section>
@@ -54,70 +45,49 @@
       {{ section.content | safe }}
     </section>
 
+    {#- Biographies and autobiographies open the page as a section of their
+        own: a heading a size up from a shelf's, and the books in two columns
+        across the full width, since this is the list that keeps growing. -#}
     {% if section.extra.lives is defined %}
     {%- set lives = section.extra.lives -%}
-    {%- set written = lives_pages | length -%}
-    <section class="tl-books-part tl-lives" id="lives">
+    {%- set n = lives.books | length -%}
+    <section class="tl-books-part" id="biographies">
       <header class="tl-books-part-head">
         <h2 class="tl-books-part-title">{{ lives.title }}</h2>
-        <span class="tl-shelf-count">
-          {{ written + lives_listed }} books{% if written > 0 %} &middot; {{ written }} written about{% endif %}
-        </span>
+        <span class="tl-shelf-count">{{ n }} {% if n == 1 %}book{% else %}books{% endif %}</span>
       </header>
       {% if lives.note is defined %}
       <p class="tl-books-part-note">{{ lives.note }}</p>
       {% endif %}
-
-      {% if written > 0 %}
-      <div class="tl-lives-cards">
-        {% for p in lives_pages %}
-        {{ bm::feature(path=p.relative_path, compact=true) }}
-        {% endfor %}
-      </div>
-      {% endif %}
-
-      {% if lives_listed > 0 %}
-      <section class="tl-shelf tl-lives-rest">
-        <header class="tl-shelf-head">
-          <h3 class="tl-shelf-title">In brief</h3>
-          <span class="tl-shelf-count">{{ lives_listed }} {% if lives_listed == 1 %}book{% else %}books{% endif %}</span>
-        </header>
+      <div class="tl-shelf tl-lives-list">
         {{ bm::book_list(books=lives.books) }}
-      </section>
-      {% endif %}
+      </div>
     </section>
     {% endif %}
 
-    <section class="tl-books-part" id="shelves">
-      <header class="tl-books-part-head">
-        <h2 class="tl-books-part-title">The shelves</h2>
-        <span class="tl-shelf-count">{{ section.extra.shelves | length }} shelves &middot; {{ shelved }} books</span>
-      </header>
+    <div class="tl-shelves">
+      {#- Shelves that name a feature get the zigzag treatment: list on one
+          side, card on the other, sides swapping every row. -#}
+      {%- set_global row = 0 -%}
+      {% for shelf in section.extra.shelves %}
+      {% if shelf.feature is defined %}
+      {% set_global row = row + 1 %}
+      <section class="tl-shelf-row{% if row is divisibleby(2) %} tl-shelf-row--flip{% endif %}">
+        {{ bm::shelf(s=shelf) }}
+        {{ bm::feature(path="books/" ~ shelf.feature ~ ".md") }}
+      </section>
+      {% endif %}
+      {% endfor %}
 
-      <div class="tl-shelves">
-        {#- Shelves that name a feature get the zigzag treatment: list on one
-            side, card on the other, sides swapping every row. -#}
-        {%- set_global row = 0 -%}
+      {#- Whatever is left over sits two-up after the zigzag. -#}
+      <div class="tl-shelf-pair">
         {% for shelf in section.extra.shelves %}
-        {% if shelf.feature is defined %}
-        {% set_global row = row + 1 %}
-        <section class="tl-shelf-row{% if row is divisibleby(2) %} tl-shelf-row--flip{% endif %}">
-          {{ bm::shelf(s=shelf) }}
-          {{ bm::feature(path="books/" ~ shelf.feature ~ ".md") }}
-        </section>
+        {% if shelf.feature is not defined %}
+        {{ bm::shelf(s=shelf) }}
         {% endif %}
         {% endfor %}
-
-        {#- The rest sit two-up below. -#}
-        <div class="tl-shelf-pair">
-          {% for shelf in section.extra.shelves %}
-          {% if shelf.feature is not defined %}
-          {{ bm::shelf(s=shelf) }}
-          {% endif %}
-          {% endfor %}
-        </div>
       </div>
-    </section>
+    </div>
 
     {% include "_footer.html" %}
   </main>

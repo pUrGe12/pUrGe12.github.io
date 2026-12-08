@@ -18,7 +18,7 @@
 {% endmacro shelf %}
 
 {#- The books themselves: title, author, an optional status pill, and the
-    note. Shared by the shelves and the biographies section. -#}
+    note. Shared by the shelves and the biographies section at the end. -#}
 {% macro book_list(books) %}
 <ul class="tl-shelf-list">
   {% for b in books %}
@@ -37,23 +37,17 @@
 {% endmacro book_list %}
 
 {#- The card for a book that has its own page. Everything on it is read off
-    that page's front matter: `short_title`, `author`, `blurb` and `card`.
-    `compact` is the smaller card used in the biographies grid, where the
-    kicker drops "wrote about this one": every card there is a write-up. -#}
-{% macro feature(path, compact=false) %}
+    that page's front matter: `short_title`, `author`, `blurb` and `card`. -#}
+{% macro feature(path) %}
 {% set post = get_page(path=path) %}
-<a class="tl-feature{% if compact %} tl-feature--compact{% endif %}" href="{{ post.permalink }}">
+<a class="tl-feature" href="{{ post.permalink }}">
   {% if post.extra.card is defined %}
   <img class="tl-feature-img" src="{{ get_url(path=post.extra.card) }}" alt="" loading="lazy">
   {% endif %}
   <div class="tl-feature-body">
     <span class="tl-feature-kicker">
-      {%- if compact -%}
-      {%- if post.taxonomies.categories is defined %}{{ post.taxonomies.categories.0 }}{% endif -%}
-      {%- else -%}
       {%- if post.taxonomies.categories is defined %}{{ post.taxonomies.categories.0 }} &middot; {% endif -%}
       wrote about this one
-      {%- endif -%}
     </span>
     <span class="tl-feature-title">{% if post.extra.short_title is defined %}{{ post.extra.short_title }}{% else %}{{ post.title }}{% endif %}</span>
     {% if post.extra.author is defined %}
