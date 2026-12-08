@@ -40,7 +40,7 @@ note = "This is a book on contradictions as Agassi loves to remind you. Its abou
 [[extra.lives.books]]
 title = "Alan Turing: The Enigma"
 author = "Andrew Hodges"
-note = ""
+note = "I love that guy. No homo. His ideas are what I think is a true invention, something different from the mimetic framework which most other ideas are."
 
 [[extra.lives.books]]
 title = "Masters of Doom"
