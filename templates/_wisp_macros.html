@@ -1,0 +1,54 @@
+{#- The opening lines of a wisp, one <span> per line. A post can choose its
+    own with `excerpt` under [extra] (one line per line of the string);
+    otherwise they are the first `n` lines of its text. Inline <style> blocks
+    are dropped first, and so is the title if the post repeats it as a
+    heading. Lines are split on the newlines markdown keeps inside a paragraph
+    or a blockquote, so a poem comes out line by line. -#}
+{% macro opening(post, n) %}
+{%- if post.extra.excerpt is defined -%}
+{%- set_global picked = post.extra.excerpt | trim | linebreaksbr | split(pat="<br>") -%}
+{%- else -%}
+{%- set text = post.content | split(pat="</style>") | last | striptags | trim | linebreaksbr -%}
+{%- set_global picked = [] -%}
+{%- for l in text | split(pat="<br>") -%}
+{%- set t = l | trim -%}
+{%- if t and t != "#" and t is not containing(post.title) and picked | length < n -%}
+{%- set_global picked = picked | concat(with=t) -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- for l in picked %}<span class="tl-wisp-line">{{ l | trim | safe }}</span>{% endfor -%}
+{% endmacro opening %}
+
+{#- A short piece (a poem): its opening lines set in verse, then the title
+    and date underneath. -#}
+{% macro verse(post) %}
+<a class="tl-wisp tl-wisp--verse" href="{{ post.permalink }}">
+  <span class="tl-wisp-excerpt">{{ self::opening(post=post, n=3) }}</span>
+  <span class="tl-wisp-foot">
+    <span class="tl-wisp-title">{{ post.title }}</span>
+    <span class="tl-wisp-meta">{{ post.date | date(format="%b %d, %Y") }}</span>
+  </span>
+</a>
+{% endmacro verse %}
+
+{#- A long piece (an essay, a screenplay): full width, its banner beside the
+    text if it has one, with the reading time and a longer opening. -#}
+{% macro prose(post) %}
+<a class="tl-wisp tl-wisp--prose{% if post.extra.banner is defined %} tl-wisp--has-img{% endif %}" href="{{ post.permalink }}">
+  {% if post.extra.banner is defined %}
+  <img class="tl-wisp-img" src="{{ get_url(path=post.extra.banner) }}" alt="" loading="lazy">
+  {% endif %}
+  <span class="tl-wisp-body">
+    <span class="tl-wisp-meta">{{ post.date | date(format="%b %d, %Y") }} &middot; {{ post.reading_time }} min read</span>
+    <span class="tl-wisp-title">{{ post.title }}</span>
+    <span class="tl-wisp-excerpt">{{ self::opening(post=post, n=4) }}</span>
+    <span class="tl-wisp-more">Read it &rarr;</span>
+  </span>
+</a>
+{% endmacro prose %}
+
+{#- Which of the two a post gets: anything past a thousand words is prose. -#}
+{% macro card(post) %}
+{% if post.word_count > 1000 %}{{ self::prose(post=post) }}{% else %}{{ self::verse(post=post) }}{% endif %}
+{% endmacro card %}

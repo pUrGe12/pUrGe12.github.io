@@ -1,4 +1,5 @@
 {% extends "_base.html" %}
+{% import "_wisp_macros.html" as wm %}
 
 {% block page %}wisps{% endblock page%}
 {% block lang %}{% if section.extra.lang %}{{ section.extra.lang }}{% else %}{{ section.lang }}{% endif %}{% endblock lang %}
@@ -8,41 +9,43 @@
 {% block content %}
 {% include "_header.html" %}
 <div class="flex items-center justify-center">
-  <main class="py-24 p-6 max-w-prose">
-    <section class="mb-16 tl-prose">
-      <section class="intro">
-        <h1>Wisps</h1>
-        <p>This is why this website exists.</p>
-      </section>
-    </section>
+  <main class="tl-wide w-full px-4 py-10">
 
-    <div class="py-7 p-6 max-w-prose">
-    <main class="col gap-5">
+    {%- set groups = section.pages | group_by(attribute="taxonomies.categories.0") -%}
+
+    <header class="tl-wisps-head">
+      <h1 class="tl-wisps-title">{{ section.title }}</h1>
+      <p class="tl-wisps-tagline">This is why this website exists.</p>
       {% if config.extra.wisps_categorized %}
-      {% for category,posts in section.pages | group_by(attribute="taxonomies.categories.0") -%}
-      <h1 class="text-2xl">{{ category }}</h1>
-      <div class="col gap-5">
-        {% for post in posts %}
-        <div>
-          <a href="{{ post.permalink }}" class="tl-link">{{ post.title }}</a>
-          <span class="text-black dark:text-white text-lg pl-2">{{ post.date | date}}</span>
-        </div>
+      <nav class="tl-wisps-jump" aria-label="Kinds of wisp">
+        {% for category, posts in groups %}
+        <a href="#{{ category | slugify }}">{{ category }} <span>{{ posts | length }}</span></a>
         {% endfor %}
-      </div>
-      {% endfor %}
-      {% else %}
-      <div class="col gap-5">
-        {% for post in section.pages %}
-        <div>
-          <a href="{{ post.permalink }}"class="tl-link">{{ post.title }}</a>
-          <span class="text-black dark:text-white text-lg pl-2">{{ post.date | date}}</span>
-        </div>
-        {% endfor %}
-      </div>
+      </nav>
       {% endif %}
-    </main>
+    </header>
+
+    {#- Grouped by first category, in the section's order (newest first), so
+        the kind with the latest piece comes first. -#}
+    {% if config.extra.wisps_categorized %}
+    {% for category, posts in groups %}
+    <section class="tl-wisps-group" id="{{ category | slugify }}">
+      <header class="tl-books-part-head">
+        <h2 class="tl-books-part-title">{{ category }}</h2>
+        <span class="tl-shelf-count">{{ posts | length }}</span>
+      </header>
+      <div class="tl-wisps-grid">
+        {% for post in posts %}{{ wm::card(post=post) }}{% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    {% else %}
+    <div class="tl-wisps-grid tl-wisps-group">
+      {% for post in section.pages %}{{ wm::card(post=post) }}{% endfor %}
+    </div>
+    {% endif %}
+
     {% include "_footer.html" %}
-  </div>
   </main>
 </div>
-{% endblock %}
+{% endblock content %}

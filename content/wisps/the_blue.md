@@ -10,6 +10,11 @@ tags = ["Life"]
 [extra]
 lang = "en"
 toc = false
+# The lines shown on this piece's card on the wisps page, one per line.
+excerpt = """
+INT. Small Room
+There is a man (young, writer) sitting on his desk, with a window to the right of him. Its early morning, drizzling, a hint of blue hits the man's face.
+"""
 +++
 
 <style>
