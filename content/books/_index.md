@@ -253,6 +253,11 @@ note = "Avoided this one for years for absolutely no reason. Glad I came through
 star = true
 
 [[extra.shelves.books]]
+title = "Inspirations"
+author = "Paulo Coelho"
+note = "The one book to rule them all. The top excerpts from the best writers in Coelho's mind. Beauty."
+
+[[extra.shelves.books]]
 title = "A House for Mr Biswas"
 author = "V. S. Naipaul"
 note = "Never thought I would enjoy the melodrama, but here we are, because the setting and the plot are so simple and yet so elegant."
