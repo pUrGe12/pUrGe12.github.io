@@ -1,9 +1,11 @@
 {#- One shelf tile: a heading, an optional note, and the list of books on it.
     Every field but `title` and `books` is optional. Kept in a macro because
     the books page renders shelves in two places: paired with a feature card
-    in the zigzag, and on their own in the row at the bottom. -#}
+    in the zigzag, and on their own in the grid below it. A shelf of seven or
+    more books is marked wide: in the grid it takes the full width and flows
+    its books into two columns rather than growing into a tower. -#}
 {% macro shelf(s) %}
-<section class="tl-shelf">
+<section class="tl-shelf{% if s.books | length >= 7 %} tl-shelf--wide{% endif %}">
   <header class="tl-shelf-head">
     <h2 class="tl-shelf-title">{{ s.title }}</h2>
     <span class="tl-shelf-count">{{ s.books | length }} {% if s.books | length == 1 %}book{% else %}books{% endif %}</span>
@@ -11,35 +13,47 @@
   {% if s.note is defined %}
   <p class="tl-shelf-note">{{ s.note }}</p>
   {% endif %}
-  <ul class="tl-shelf-list">
-    {% for b in s.books %}
-    <li class="tl-shelf-item{% if b.star is defined %} tl-shelf-item--star{% endif %}">
-      <p class="tl-shelf-line">
-        <span class="tl-shelf-book">{{ b.title }}</span>
-        {% if b.author is defined %}<span class="tl-shelf-author">{{ b.author }}</span>{% endif %}
-        {% if b.status is defined %}<span class="tl-shelf-flag">{{ b.status }}</span>{% endif %}
-      </p>
-      {% if b.note is defined %}
-      <p class="tl-shelf-blurb">{{ b.note }}</p>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ul>
+  {{ self::book_list(books=s.books) }}
 </section>
 {% endmacro shelf %}
 
+{#- The books themselves: title, author, an optional status pill, and the
+    note. Shared by the shelves and the biographies section. -#}
+{% macro book_list(books) %}
+<ul class="tl-shelf-list">
+  {% for b in books %}
+  <li class="tl-shelf-item{% if b.star is defined %} tl-shelf-item--star{% endif %}">
+    <p class="tl-shelf-line">
+      <span class="tl-shelf-book">{{ b.title }}</span>
+      {% if b.author is defined %}<span class="tl-shelf-author">{{ b.author }}</span>{% endif %}
+      {% if b.status is defined %}<span class="tl-shelf-flag">{{ b.status }}</span>{% endif %}
+    </p>
+    {% if b.note is defined and b.note %}
+    <p class="tl-shelf-blurb">{{ b.note }}</p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro book_list %}
+
 {#- The card for a book that has its own page. Everything on it is read off
-    that page's front matter: `short_title`, `author`, `blurb` and `card`. -#}
-{% macro feature(path) %}
+    that page's front matter: `short_title`, `author`, `blurb` and `card`.
+    `compact` is the smaller card used in the biographies grid, where the
+    kicker drops "wrote about this one": every card there is a write-up. -#}
+{% macro feature(path, compact=false) %}
 {% set post = get_page(path=path) %}
-<a class="tl-feature" href="{{ post.permalink }}">
+<a class="tl-feature{% if compact %} tl-feature--compact{% endif %}" href="{{ post.permalink }}">
   {% if post.extra.card is defined %}
   <img class="tl-feature-img" src="{{ get_url(path=post.extra.card) }}" alt="" loading="lazy">
   {% endif %}
   <div class="tl-feature-body">
     <span class="tl-feature-kicker">
+      {%- if compact -%}
+      {%- if post.taxonomies.categories is defined %}{{ post.taxonomies.categories.0 }}{% endif -%}
+      {%- else -%}
       {%- if post.taxonomies.categories is defined %}{{ post.taxonomies.categories.0 }} &middot; {% endif -%}
       wrote about this one
+      {%- endif -%}
     </span>
     <span class="tl-feature-title">{% if post.extra.short_title is defined %}{{ post.extra.short_title }}{% else %}{{ post.title }}{% endif %}</span>
     {% if post.extra.author is defined %}
