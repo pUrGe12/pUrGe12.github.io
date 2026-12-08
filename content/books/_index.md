@@ -40,7 +40,7 @@ note = "This is a book on contradictions as Agassi loves to remind you. Its abou
 [[extra.lives.books]]
 title = "Alan Turing: The Enigma"
 author = "Andrew Hodges"
-note = "I love that guy. No homo. His ideas are what I think is a true invention, something different from the mimetic framework which most other ideas are."
+note = "I love that guy. No homo. His ideas are what I think is a true invention, something different from the mimetic framework which most other ideas are".
 
 [[extra.lives.books]]
 title = "Masters of Doom"
@@ -146,6 +146,11 @@ title = "The Emperor's New Mind"
 author = "Roger Penrose"
 note = "The one book which sparked my interest in computer science, and everything in it. What a man."
 star = true
+
+[[extra.shelves.books]]
+title = "Math Makers: The Lives and Works of 50 Famous Mathematicians"
+author = "Alfred S. Posamentier and Christian Spreitzer"
+note = "Technically, its a series of short biographies which goes into SLIGHT detail on a few ideas of each math guy."
 
 [[extra.shelves]]
 title = "Phycological sciences"
