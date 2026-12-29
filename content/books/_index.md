@@ -243,6 +243,7 @@ note = "I wanted to learn about Buddhism, who better to teach than the Buddha hi
 [[extra.shelves]]
 title = "Self-help and money"
 note = "You gotta explore all frontiers"
+feature = "mother_mary_comes_to_me"
 
 [[extra.shelves.books]]
 title = "Think Again"

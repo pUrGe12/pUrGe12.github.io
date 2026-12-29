@@ -12,6 +12,8 @@ lang = "en"
 short_title = "Mother Mary Comes to Me"
 author = "Arundhati Roy"
 blurb = "Reddit is not the place where one should learn about her, this is"
+card = "assets/books/mother_mary_comes_to_me.jpg"
+banner = "assets/banners/mother_mary_comes_to_me.jpg"
 +++
 
 ## The book
